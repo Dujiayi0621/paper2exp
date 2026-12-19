@@ -1,0 +1,238 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 88% -10%, rgba(20, 184, 166, 0.08), transparent 30rem),
+    #f3f6f5;
+  color: #0f172a;
+  font-feature-settings: "tnum" 0;
+}
+
+::selection {
+  background: rgba(15, 118, 110, 0.18);
+  color: #0f172a;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: rgba(100, 116, 139, 0.35);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(71, 85, 105, 0.5);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+.bg-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(153, 246, 228, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(153, 246, 228, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.panel-enter {
+  animation: fade-up 260ms ease-out both;
+}
+
+/* Markdown report typography. Kept local so the app does not need an extra typography plugin. */
+.report-prose {
+  color: #334155;
+  font-size: 0.875rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.report-prose > :first-child {
+  margin-top: 0;
+}
+
+.report-prose h1 {
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #0f172a;
+}
+
+.report-prose h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 1.125rem;
+  line-height: 1.7rem;
+  font-weight: 700;
+  color: #0f3d38;
+}
+
+.report-prose h3 {
+  margin-top: 1.35rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.5rem;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+.report-prose p {
+  margin-top: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.report-prose strong {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.report-prose a {
+  color: #0f766e;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.report-prose blockquote {
+  margin: 0.85rem 0;
+  padding: 0.6rem 0.95rem;
+  border-left: 3px solid #14b8a6;
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: #f0fdfa;
+  color: #475569;
+  font-size: 0.8rem;
+}
+
+.report-prose blockquote p {
+  margin: 0;
+}
+
+.report-prose ul,
+.report-prose ol {
+  margin: 0.5rem 0 0.8rem;
+  padding-left: 1.35rem;
+}
+
+.report-prose ul {
+  list-style: disc;
+}
+
+.report-prose ol {
+  list-style: decimal;
+}
+
+.report-prose li {
+  margin: 0.22rem 0;
+}
+
+.report-prose li > p {
+  margin: 0.1rem 0;
+}
+
+.report-prose code {
+  padding: 0.1rem 0.32rem;
+  border-radius: 0.3rem;
+  background: #f1f5f4;
+  color: #0f5f59;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+}
+
+.report-prose pre {
+  margin: 0.8rem 0 1rem;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  border-radius: 0.8rem;
+  border: 1px solid #e2e8f0;
+  background: #0f1f1d;
+  color: #d5f5ef;
+  font-size: 0.72rem;
+  line-height: 1.65;
+}
+
+.report-prose pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.report-prose table {
+  width: 100%;
+  min-width: 560px;
+  margin: 0.85rem 0 1rem;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.report-prose thead {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.report-prose th {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #0f766e;
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.report-prose td {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+.report-prose tbody tr:nth-child(even) {
+  background: #f8faf9;
+}
+
+.report-prose hr {
+  margin: 1.5rem 0;
+  border-color: #e2e8f0;
+}
+
+.report-prose .table-scroll {
+  overflow-x: auto;
+}

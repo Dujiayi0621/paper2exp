@@ -1,0 +1,49 @@
+name: paper2exp
+
+# Single-machine deployment used for local use, demos and thesis defence.
+# The architecture document's long-term production shape (Temporal, pgvector, MinIO) is documented
+# in docs/ARCHITECTURE.md; this compose file reflects exactly what this build runs today.
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.api
+    environment:
+      PAPER2EXP_ENVIRONMENT: production
+      PAPER2EXP_SECRET_KEY: ${PAPER2EXP_SECRET_KEY:-please-set-a-strong-secret}
+      PAPER2EXP_DATA_DIR: /app/data
+      PAPER2EXP_DATABASE_URL: sqlite:////app/data/paper2exp.db
+      PAPER2EXP_ALLOW_NETWORK: "true"
+      PAPER2EXP_CODING_AGENT: ${PAPER2EXP_CODING_AGENT:-demo}
+      PAPER2EXP_DEMO_PASSWORD: ${PAPER2EXP_DEMO_PASSWORD:-paper2exp}
+      PAPER2EXP_CODEX_COMMAND: ${PAPER2EXP_CODEX_COMMAND:-codex}
+      PAPER2EXP_CODEX_MODEL: ${PAPER2EXP_CODEX_MODEL:-gpt-5-codex}
+      PAPER2EXP_LLM_BASE_URL: ${PAPER2EXP_LLM_BASE_URL:-}
+      PAPER2EXP_LLM_API_KEY: ${PAPER2EXP_LLM_API_KEY:-}
+      PAPER2EXP_LLM_MODEL: ${PAPER2EXP_LLM_MODEL:-gpt-4o-mini}
+      PAPER2EXP_GITHUB_TOKEN: ${PAPER2EXP_GITHUB_TOKEN:-}
+      PAPER2EXP_DEMO_AUTO_APPROVE: ${PAPER2EXP_DEMO_AUTO_APPROVE:-true}
+    volumes:
+      - paper2exp-data:/app/data
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.web
+    environment:
+      API_INTERNAL_URL: http://api:8000
+      NEXT_TELEMETRY_DISABLED: "1"
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  paper2exp-data:
+

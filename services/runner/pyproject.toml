@@ -1,0 +1,16 @@
+[project]
+name = "paper2exp-runner"
+version = "0.3.0"
+description = "Local Runner for Paper2Exp: outbound-only WSS/HTTP client that executes paired GPU jobs."
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.27", "paper2exp-demo>=0.3.0"]
+
+[project.scripts]
+paper2exp-runner = "paper2exp_runner.cli:main"
+
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["paper2exp_runner*"]

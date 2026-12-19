@@ -1,0 +1,9 @@
+model:
+  name: anchor_baseline
+  rho: 0.91
+  window: 5
+train:
+  lr: 1e-4
+  batch_size: 16
+  seeds: [0, 1, 2]
+

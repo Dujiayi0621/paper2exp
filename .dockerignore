@@ -1,0 +1,12 @@
+.git
+.gitignore
+.venv
+data
+apps/web/node_modules
+apps/web/.next
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+docs
+*.log
+
